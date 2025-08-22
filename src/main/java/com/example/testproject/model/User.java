@@ -27,10 +27,17 @@ public class User {
     private String firstName;
     @Column(name = "last_name")
     private String lastName;
-    @Column(name = "email", nullable = false)
+    @Column(name = "email", nullable = false, unique = true)
     @NotNull
     private String email;
     @Column(name = "password_hash", nullable = false)
     @NotNull
     private String hashedPassword;
+
+    public User(String firstName, String lastName, String email, String hashedPassword) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.hashedPassword = hashedPassword;
+    }
 }
